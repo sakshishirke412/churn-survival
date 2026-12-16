@@ -1,0 +1,13 @@
+.git/
+.venv/
+.venv_audit/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+models/
+notebooks/
+tests/
+docs/
+*.md
+LICENSE

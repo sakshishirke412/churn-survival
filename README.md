@@ -7,7 +7,7 @@
 [![Scikit-Survival](https://img.shields.io/badge/scikit--survival-0.25.0-red.svg)](https://scikit-survival.readthedocs.io/)
 [![Streamlit](https://img.shields.io/badge/streamlit-1.65.0-red.svg)](https://streamlit.io/)
 
-🔗 **Live Demo:** [Interactive Streamlit Dashboard (Placeholder — Deploy Link Pending)](https://your-app-name.streamlit.app)
+🔗 **Live Demo:** [Interactive Streamlit Dashboard](https://churn-survival-mqwcclka3e45o6naxsbvrq.streamlit.app/)
 
 ---
 

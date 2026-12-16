@@ -1,15 +1,12 @@
 # Project Progress
 
-## Phases 0 - 9 & Audit (Complete)
-- Complete pipeline, models, Streamlit app, and full Phase A audit (all claimed metrics reproduced).
-
-## Phase B: Understanding Pack (Complete)
-- Created `docs/EXPLAINED.md` (design choices, concepts, 10 Q&As, 5 weaknesses, 5 experiments).
-
-## Phase C: Repo Polish (Complete)
-- Polished `README.md`, added MIT `LICENSE`, fixed `ruff` warnings, verified `8/8` pytest pass, prepared git commands.
+## Phases 0 - 9 & Audits A-C (Complete)
+- Pipeline, notebooks, Streamlit app, audit (metrics reproduced), `docs/EXPLAINED.md`, README/MIT/lint (`ruff` 0 errors, `8/8` pytest pass).
 
 ## Phase D: Streamlit Cloud Deployment Prep (Complete)
-- **Choice (b):** Bundled `app/data/features.parquet` (28.8 KB); `app/app.py` trains Cox PH & RSF on startup via `@st.cache_resource` when `models/` is absent.
-- **Verified:** Pinned `requirements.txt` for Python 3.11 (flagging `scikit-survival` & `shap` C-extension risk), tested fresh-clone `AppTest` in temp folder, and documented `share.streamlit.io` steps.
-- **Next Step:** Phase E: Minimal `Dockerfile` and `.dockerignore`.
+- **Choice (b):** Bundled `app/data/features.parquet` (28.8 KB); [app.py](app/app.py) trains Cox PH & RSF at startup via `@st.cache_resource`, verified via fresh-clone `AppTest` and pinned `requirements.txt`.
+
+## Phase E: Docker (Complete)
+- **Artifacts:** Created minimal [Dockerfile](Dockerfile) (`python:3.11-slim`, 12 lines) and [.dockerignore](.dockerignore).
+- **Test Status:** `docker` CLI is not installed in this environment, so build test was skipped; build/run commands provided.
+- **Next Step:** Phase F: Resume bullets, 1-minute pitch, and LinkedIn post (all metrics source-cited).
