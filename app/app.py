@@ -5,8 +5,16 @@ gaming platforms with neon gradient cards, interactive Plotly survival curves,
 live player risk scoring, and a real-time churn telemetry stream.
 """
 
+import logging
 import os
 import pickle
+import sys
+
+logger = logging.getLogger(__name__)
+
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
 import numpy as np
 import pandas as pd
@@ -14,6 +22,10 @@ import plotly.graph_objects as go
 import streamlit as st
 from lifelines import KaplanMeierFitter
 from lifelines.statistics import logrank_test
+from sklearn.model_selection import train_test_split
+from sksurv.util import Surv
+
+from src.models import train_cox_ph_model, train_random_survival_forest
 
 # 1. Page Configuration
 st.set_page_config(
@@ -281,20 +293,41 @@ st.markdown(
 # 3. Load Project Assets
 @st.cache_data
 def load_data():
-    path = os.path.join(os.path.dirname(__file__), "..", "data", "processed", "features.parquet")
+    app_dir = os.path.dirname(__file__)
+    local_path = os.path.join(app_dir, "..", "data", "processed", "features.parquet")
+    bundled_path = os.path.join(app_dir, "data", "features.parquet")
+    path = local_path if os.path.exists(local_path) else bundled_path
     return pd.read_parquet(path)
 
 @st.cache_resource
-def load_models():
+def load_models(_df_features: pd.DataFrame):
     base_dir = os.path.join(os.path.dirname(__file__), "..", "models")
-    with open(os.path.join(base_dir, "rsf_model.pkl"), "rb") as f:
-        rsf = pickle.load(f)
-    with open(os.path.join(base_dir, "cox_ph_model.pkl"), "rb") as f:
-        cox = pickle.load(f)
+    rsf_path = os.path.join(base_dir, "rsf_model.pkl")
+    cox_path = os.path.join(base_dir, "cox_ph_model.pkl")
+
+    if os.path.exists(rsf_path) and os.path.exists(cox_path):
+        try:
+            with open(rsf_path, "rb") as f:
+                rsf = pickle.load(f)
+            with open(cox_path, "rb") as f:
+                cox = pickle.load(f)
+            return {"rsf": rsf, "cox": cox}
+        except (pickle.UnpicklingError, AttributeError, ValueError, TypeError, EOFError, OSError) as exc:
+            logger.warning("Falling back to startup training because saved pickle failed to load: %s", exc)
+
+    # Fresh clone / cross-version fallback: train deterministically from bundled features
+    drop_cols = ["userId", "window_days_active"]
+    feature_cols = [c for c in _df_features.columns if c not in drop_cols + ["duration", "event"]]
+    train_df, _ = train_test_split(
+        _df_features, test_size=0.25, stratify=_df_features["event"], random_state=42
+    )
+    y_train_surv = Surv.from_arrays(train_df["event"].astype(bool), train_df["duration"])
+    cox, _, _ = train_cox_ph_model(train_df, drop_cols=drop_cols, penalizer=0.1)
+    rsf = train_random_survival_forest(train_df[feature_cols], y_train_surv, n_estimators=100, random_state=42)
     return {"rsf": rsf, "cox": cox}
 
 df_features = load_data()
-models = load_models()
+models = load_models(df_features)
 rsf_model = models["rsf"]
 
 # ==========================================================

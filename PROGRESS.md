@@ -7,5 +7,9 @@
 - Created `docs/EXPLAINED.md` (design choices, concepts, 10 Q&As, 5 weaknesses, 5 experiments).
 
 ## Phase C: Repo Polish (Complete)
-- **Done:** Polished `README.md` (1-para problem statement, benchmarks, 3 figures, 5-step run, data note, Limitations, AI-tooling note), added MIT `LICENSE`, fixed `ruff` warnings across `src/`, `tests/`, `app/` (0 errors), verified `8/8` pytest pass, confirmed zero secrets/local paths/large tracked files, and prepared git commands.
-- **Next Step:** Phase D: Streamlit Cloud deployment prep.
+- Polished `README.md`, added MIT `LICENSE`, fixed `ruff` warnings, verified `8/8` pytest pass, prepared git commands.
+
+## Phase D: Streamlit Cloud Deployment Prep (Complete)
+- **Choice (b):** Bundled `app/data/features.parquet` (28.8 KB); `app/app.py` trains Cox PH & RSF on startup via `@st.cache_resource` when `models/` is absent.
+- **Verified:** Pinned `requirements.txt` for Python 3.11 (flagging `scikit-survival` & `shap` C-extension risk), tested fresh-clone `AppTest` in temp folder, and documented `share.streamlit.io` steps.
+- **Next Step:** Phase E: Minimal `Dockerfile` and `.dockerignore`.
