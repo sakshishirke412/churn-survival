@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.ipynb_checkpoints/
+
+# Virtual Environment
+.venv/
+.venv_audit/
+venv/
+ENV/
+
+# Data and Models
+data/
+models/
+!data/.gitkeep
+!models/.gitkeep
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Reports/Cache
+.pytest_cache/
